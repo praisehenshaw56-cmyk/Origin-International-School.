@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Origin International School — Official Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+:root {
+  --primary: #d50000;
+  --accent: #ffcc00;
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --panel: #fff;
+  --shadow: rgba(0,0,0,0.1);
+}
+* {box-sizing: border-box; margin: 0; padding: 0;}
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  scroll-behavior: smooth;
+}
+
+/* ===== Header ===== */
+header {
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 30px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 5px var(--shadow);
+  transition: 0.3s;
+}
+header.scrolled {background: #b00000;}
+header h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+}
+header h1 img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+nav a:hover {
+  color: var(--accent);
+}
+nav a .material-icons {
+  vertical-align: middle;
+  margin-right: 5px;
+  font-size: 23px;
+}
+
+#form-container {
+  background: red;
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  box-shadow: 0 0 25px rgba(0, 255, 128, 0.4);
+  padding: 30px 40px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  color: white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 40px rgba(0, 255, 128, 0.7);
+}
+
+label {
+  display: block;
+  text-align: left;
+  font-weight: 600;
+  margin: 10px 0 5px;
+}
+
+input {
+  width: 100%;
+  height: 40px;
+  border-radius: 25px;
+  border: 1px solid #00c853;
+  padding: 0 15px;
+  font-size: 16px;
+  outline: none;
+  color: #004d40;
+  transition: all 0.3s;
+}
+
+input:focus {
+  box-shadow: 0 0 5px #00ffcc;
+}
+/* ===== Footer ===== */
+footer {
+  background: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 40px 20px 20px;
+  margin-top: 60px;
+  font-size: 0.95em;
+}
+footer .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 20px;
+}
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: 0.3s;
+}
+footer a:hover {color: #fff;}
+footer p {opacity: 0.85;}
+
+/* ===== Responsive ===== */
+@media (max-width: 700px) {
+  header {flex-direction: column; align-items: flex-start;}
+  nav ul {flex-wrap: wrap; gap: 10px;}
+  .hero h1 {font-size: 2.1em;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1><img src="a_school_logo_in_red_and_white.jpeg" alt="Logo"> ORIGIN INTERNATIONAL SCHOOL</h1>
+  <nav>
+    <ul>
+    <li><a href="index.html"><span class="material-icons">home</span>Home</a></li>
+      </ul>
+  </nav>
+</header>
+<div id="form-container">
+  <h1>Registration Form</h1>
+  <p>Fill in all fields</p>
+<form action="/php" method="post">
+  <label for="First">
+    First Name: <input type="text" id="First" placeholder="First Name">
+  </label>
+  <label for="Middle">
+    Middle name:<input type="text" id="Middle" placeholder="Middle Name">
+  </label>
+  <label for="Surname">
+Surname: <input type="text" id="Surname"  placeholder="Surname"> 
+  </label>
+  <label for="Email">
+    Email: <input type="text" id="Email" placeholder="input your email here">
+  </label>
+<label for="phone">
+   Students phone number: <input type="tel" id="tel" placeholder="Your phone number">
+  </label>
+  <label for="pare  nts-phone-number">
+    Parents phone number: <input type="tel" id="parents-phone-number" placeholder="Parents number">
+  </label>
+  <label for="File">
+Upload passport photograph: <input type="file" accept="photo">
+  </label>
+</form> 
+</div>
+<footer>
+  &copy; 2025 Origin International School — All Rights Reserved.
+</footer>
+
+<script>
+/* Header scroll effect */
+window.addEventListener('scroll', ()=>{
+  const header=document.querySelector('header');
+  header.classList.toggle('scrolled', window.scrollY>30);
+});
+
+/* Memories tabs logic */
+const tabs=document.querySelectorAll('.tab-btn');
+const content=document.getElementById('memories-content');
+const gallery={
+  events:[
+    'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f',
+    'https://images.unsplash.com/photo-1556761175-5973dc0f32e7'
+  ],
+  graduations:[
+    'https://images.unsplash.com/photo-1596495577886-d920f1fb7238',
+    'https://images.unsplash.com/photo-1554475901-4538ddfbccc4'
+  ],
+  excursions:[
+    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e',
+    'https://images.unsplash.com/photo-1519882182744-9d7e74ebc4ae'
+  ]
+};
+function show(cat){
+  content.innerHTML=gallery[cat].map(i=>`<img src="${i}" alt="${cat}">`).join('');
+}
+show('events');
+tabs.forEach(btn=>{
+  btn.onclick=()=>{
+    tabs.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    show(btn.dataset.target);
+  };
+});
+
+/* Enroll Now click */
+document.querySelector('.enroll-btn').addEventListener('click',()=>{
+  window.location.href='#about';
+});
+</script>
+
+</body>
+</html>

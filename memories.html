@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Origin International School — Memories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary: #d62828;
+      --primary-600: #b02020;
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --glass: rgba(255,255,255,0.6);
+      --radius: 14px;
+      --shadow: 0 6px 18px rgba(16,24,40,0.08);
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing: border-box}
+    body{margin:0;background:linear-gradient(180deg,#fbfdff 0%,#f1f5f9 100%);color:#0b1120}
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;background:transparent}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:46px;height:46px;border-radius:10px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;box-shadow:var(--shadow)}
+    h1{font-size:20px;margin:0}
+    .sub{color:var(--muted);font-size:13px}
+
+    .container{max-width:1100px;margin:28px auto;padding:20px}
+
+    .controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+    .search{flex:1;min-width:180px}
+    input[type=text],select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(11,17,32,0.06);background:var(--card);outline:none}
+
+    .btn{background:var(--primary);color:#fff;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+    .btn.ghost{background:transparent;color:var(--primary);border:1px solid rgba(214,40,40,0.12)}
+
+    /* gallery grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+    .card img{width:100%;height:240px;object-fit:cover;display:block}
+    .meta{padding:12px}
+    .meta h3{margin:0;font-size:15px}
+    .meta p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    /* timeline */
+    .timeline{margin-top:34px;background:transparent;padding:18px;border-radius:12px}
+    .timeline h2{font-size:18px;margin:0 0 12px}
+    .events{display:flex;flex-direction:column;gap:12px}
+    .event{display:flex;gap:12px;align-items:flex-start}
+    .event .dot{width:10px;height:10px;background:var(--primary);border-radius:50%;margin-top:6px}
+    .event .info{background:var(--card);padding:10px;border-radius:10px;box-shadow:var(--shadow);flex:1}
+    .event time{font-size:12px;color:var(--muted)}
+
+    /* modal / lightbox */
+    .modal{position:fixed;inset:0;background:rgba(3,8,18,0.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:60}
+    .modal.active{display:flex}
+    .modal .viewer{max-width:1000px;width:100%;background:transparent}
+    .viewer img{width:100%;height:auto;border-radius:12px;display:block}
+    .viewer .caption{margin-top:8px;color:#fff}
+
+    /* upload card */
+    .upload{display:flex;gap:12px;align-items:center}
+    .uploader{padding:14px;background:linear-gradient(180deg, #fff, #fbfbfb);border-radius:12px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center}
+
+    /* responsive */
+    @media (max-width:992px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .card img{height:200px}
+    }
+    @media (max-width:600px){
+      header{padding:14px}
+      .grid{grid-template-columns:1fr}
+      .card img{height:180px}
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+  <img src="a_school_logo_in_red_and_white.jpeg" width="50px" height="50px" alt="Logo">
+      <div>
+        <h1>Origin International — Memories</h1>
+        <div class="sub">A gallery of school events, trips and memorable moments</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn ghost" onclick="scrollToTimeline()">Timeline</button>
+      <button class="btn" id="newMemoryBtn">New memory</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="controls">
+      <div class="search" style="max-width:460px">
+        <input type="text" id="q" placeholder="Search memories (event, year, person)..." oninput="filterGallery()"/>
+      </div>
+
+      <div style="width:160px">
+        <select id="yearFilter" onchange="filterGallery()">
+          <option value="all">All years</option>
+          <option>2025</option>
+          <option>2024</option>
+          <option>2023</option>
+          <option>2022</option>
+        </select>
+      </div>
+
+      <div style="display:flex;gap:8px">
+        <button class="btn" onclick="shuffleGallery()">Shuffle</button>
+        <button class="btn ghost" onclick="resetFilters()">Reset</button>
+      </div>
+    </section>
+
+    <!-- Upload / create memory (client-only placeholder) -->
+    <section class="upload" style="margin-bottom:18px">
+      <div class="uploader" style="flex:1">
+        <div style="flex:1">
+          <strong>Add a memory (admin)</strong>
+          <div style="margin-top:8px;color:var(--muted);font-size:13px">This form is a front-end placeholder. I can wire it to Firebase / your backend.</div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <input id="memTitle" placeholder="Title" />
+            <input id="memYear" placeholder="Year" style="width:80px" />
+            <input id="memImg" placeholder="Image URL" />
+            <button class="btn" onclick="addMemory()">Save</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="grid">
+
+      <!-- sample cards -->
+      <article class="card" data-title="Sports Day 2025" data-year="2025" data-tags="sports,fun">
+        <img src="a_school_logo_in_red_and_white.jpeg" alt="Sports Day 2025" loading="lazy" onclick="openModal(this)" />
+        <div class="meta">
+          <h3>Sports Day 2025</h3>
+          <p>March 20, 2025 — Field events and inter-house competitions.</p>
+        </div>
+      </article>
+
+      <article class="card" data-title="Graduation Ceremony" data-year="2024" data-tags="graduation,ceremony">
+        <img src="a_school_logo_in_red_and_white.jpeg" alt="Graduation 2024" loading="lazy" onclick="openModal(this)" />
+        <div class="meta">
+          <h3>Graduation Ceremony</h3>
+          <p>July 12, 2024 — Proud moment for our graduates.</p>
+        </div>
+      </article>
+
+      <article class="card" data-title="Science Fair" data-year="2023" data-tags="science,projects">
+        <img src="a_school_logo_in_red_and_white.jpeg" alt="Science Fair 2023" loading="lazy" onclick="openModal(this)" />
+        <div class="meta">
+          <h3>Science Fair</h3>
+          <p>November 5, 2023 — Budding inventors show their projects.</p>
+        </div>
+      </article>
+
+      <article class="card" data-title="Excursion: National Museum" data-year="2022" data-tags="excursion,trip">
+        <img src="a_school_logo_in_red_and_white.jpeg" alt="Excursion 2022" loading="lazy" onclick="openModal(this)" />
+        <div class="meta">
+          <h3>Excursion — National Museum</h3>
+          <p>September 9, 2022 — History comes alive on our field trip.</p>
+        </div>
+      </article>
+
+      <article class="card" data-title="Inter-House Play" data-year="2024" data-tags="drama,play">
+        <img src="a_school_logo_in_red_and_white.jpeg" alt="Play 2024" loading="lazy" onclick="openModal(this)" />
+        <div class="meta">
+          <h3>Inter-House Play</h3>
+          <p>May 2, 2024 — Creativity and stagecraft.</p>
+        </div>
+      </article>
+
+      <article class="card" data-title="Christmas Carol" data-year="2023" data-tags="festival,christmas">
+        <img src="a_school_logo_in_red_and_white.jpeg" alt="Christmas Carol 2023" loading="lazy" onclick="openModal(this)" />
+        <div class="meta">
+          <h3>Christmas Carol 2023</h3>
+          <p>December 20, 2023 — Festive performances and joy.</p>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- timeline -->
+    <section id="timeline" class="timeline">
+      <h2>School timeline</h2>
+      <div class="events">
+        <div class="event">
+          <div class="dot"></div>
+          <div class="info"><strong>Sports Day 2025</strong><div><time>March 20, 2025</time></div><div style="margin-top:6px;color:var(--muted)">Record-breaking participation across all houses.</div></div>
+        </div>
+
+        <div class="event">
+          <div class="dot"></div>
+          <div class="info"><strong>Graduation 2024</strong><div><time>July 12, 2024</time></div><div style="margin-top:6px;color:var(--muted)">Celebrated our departing class with speeches and awards.</div></div>
+        </div>
+
+        <div class="event">
+          <div class="dot"></div>
+          <div class="info"><strong>Science Fair 2023</strong><div><time>November 5, 2023</time></div><div style="margin-top:6px;color:var(--muted)">Students showcased creative STEM projects.</div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- modal / lightbox -->
+  <div id="modal" class="modal" onclick="closeModal(event)">
+    <div class="viewer" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
+      <img id="viewerImg" src="" alt="" />
+      <div class="caption" id="viewerCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    // Basic client-side gallery interactions (no backend)
+    const modal = document.getElementById('modal');
+    const viewerImg = document.getElementById('viewerImg');
+    const viewerCaption = document.getElementById('viewerCaption');
+    const gallery = document.getElementById('gallery');
+
+    function openModal(img){
+      viewerImg.src = img.src;
+      viewerImg.alt = img.alt;
+      viewerCaption.textContent = img.alt;
+      modal.classList.add('active');
+    }
+    function closeModal(e){
+      if(e.target === modal) modal.classList.remove('active');
+    }
+
+    function filterGallery(){
+      const q = document.getElementById('q').value.toLowerCase().trim();
+      const year = document.getElementById('yearFilter').value;
+      const cards = [...document.querySelectorAll('#gallery .card')];
+      cards.forEach(card => {
+        const title = card.dataset.title.toLowerCase();
+        const y = card.dataset.year;
+        const matchesQ = q === '' || title.includes(q) || (card.dataset.tags||'').includes(q);
+        const matchesYear = year === 'all' || y === year;
+        card.style.display = (matchesQ && matchesYear) ? '' : 'none';
+      });
+    }
+
+    function resetFilters(){
+      document.getElementById('q').value='';
+      document.getElementById('yearFilter').value='all';
+      filterGallery();
+    }
+
+    function shuffleGallery(){
+      const grid = document.getElementById('gallery');
+      for (let i = grid.children.length; i >= 0; i--) {
+        grid.appendChild(grid.children[Math.random() * i | 0]);
+      }
+    }
+
+    function addMemory(){
+      const title = document.getElementById('memTitle').value.trim();
+      const year = document.getElementById('memYear').value.trim() || new Date().getFullYear();
+      const img = document.getElementById('memImg').value.trim() || 'https://via.placeholder.com/1200x800?text=New+Memory';
+      if(!title) return alert('Please provide a title for the memory.');
+
+      const art = document.createElement('article');
+      art.className = 'card';
+      art.dataset.title = title;
+      art.dataset.year = year;
+      art.innerHTML = `\n        <img src="${img}" alt="${title}" loading="lazy" onclick="openModal(this)" />\n        <div class="meta">\n          <h3>${title}</h3>\n          <p>${year} — Added just now</p>\n        </div>`;
+      gallery.prepend(art);
+      document.getElementById('memTitle').value='';
+      document.getElementById('memYear').value='';
+      document.getElementById('memImg').value='';
+      filterGallery();
+    }
+
+    // quick scroll to timeline
+    function scrollToTimeline(){
+      document.getElementById('timeline').scrollIntoView({behavior:'smooth'});
+    }
+
+    // keyboard controls for modal
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape') modal.classList.remove('active');
+    });
+
+    // New memory button focus
+    document.getElementById('newMemoryBtn').addEventListener('click', ()=>{
+      document.getElementById('memTitle').focus();
+      window.scrollTo({top:document.querySelector('.upload').offsetTop-20,behavior:'smooth'});
+    });
+
+  </script>
+</body>
+</html>

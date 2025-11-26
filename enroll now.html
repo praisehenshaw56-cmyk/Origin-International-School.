@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Origin International School — Login & Signup</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #d62828; /* chosen red */
+  --primary-600: #9e221f;
+  --accent: #ffd23f;
+  --text: #222;
+  --muted: #6c6c6c;
+  --radius: 18px;
+  --glass: rgba(255,255,255,0.92);
+  --panel-width: 50%;
+}
+
+/* Reset & base */
+* { box-sizing: border-box; font-family: "Poppins", sans-serif; }
+html,body { height:100%; margin:0; }
+body {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #fbfbfb 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding: 28px;
+}
+
+/* Card wrapper */
+/* Wrapper: flexible and responsive */
+.wrapper {
+  width: 100%;
+  max-width: 920px;  /* keeps desktop width reasonable */
+  min-width: 320px;
+  height: auto;      /* let height adjust to content */
+  border-radius: 20px;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(0,0,0,0.04);
+  box-shadow: 0 20px 50px rgba(8,8,8,0.08);
+  display: flex;
+  flex-wrap: wrap;   /* allow wrapping on smaller screens */
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+
+/* Panels: flexible width */
+.panel {
+  width: 50%;
+  min-width: 300px;
+  padding: 32px 28px;
+  transition: transform .62s cubic-bezier(.2,.9,.2,1), opacity .35s ease;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  box-sizing: border-box;
+}
+
+/* Overlay: fit to remaining width */
+.overlay {
+  width: 50%;
+  min-width: 300px;
+  height: auto;
+  position: relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background-image: url('a_school_logo_in_red_and_white.jpeg');
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size: contain;
+  transition: transform .62s cubic-bezier(.2,.9,.2,1);
+}
+
+/* Responsive tweaks */
+@media (max-width: 860px) {
+  .wrapper {
+    flex-direction: column;
+    height: auto;
+    padding: 16px;
+  }
+  .panel, .overlay {
+    width: 100%;
+    min-width: unset;
+  }
+  .overlay {
+    height: 160px;
+    background-size: 120px;
+  }
+  .panel {
+    padding: 24px 16px;
+  }
+}
+
+/* Small extra tweaks for very narrow screens */
+@media (max-width: 500px) {
+  .panel {
+    padding: 16px 12px;
+  }
+  .input-row input, .input-row select {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+  .btn {
+    padding: 10px;
+    font-size: 14px;
+  }
+}
+/* Make signup panel scrollable */
+#signupPanel {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  padding: 32px;
+  overflow-y: auto; /* allow vertical scroll */
+  scroll-behavior: smooth;
+}
+
+/* Scroll button at bottom */
+#signupScrollBtn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  z-index: 1000;
+  font-size: 22px;
+  transition: background .2s ease;
+}
+#signupScrollBtn:hover {
+  background: var(--primary-600);
+}
+
+/* Headline */
+h2 { color:var(--primary); margin:4px 0 18px; font-weight:700; text-align:center; }
+
+/* Inputs */
+.input-row { margin-bottom:12px; }
+.input-row input[type="text"], .input-row input[type="email"], .input-row input[type="password"], .input-row input[type="tel"] {
+  width:100%;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid #e6e6e6;
+  outline:none;
+  font-size:14px;
+  background:#fff;
+  transition: box-shadow .15s ease, border-color .15s ease;
+}
+.input-row input:focus { box-shadow: 0 6px 20px rgba(0,0,0,0.06); border-color: rgba(0,0,0,0.08); }
+
+.small { font-size:13px; color:var(--muted); margin-top:6px; }
+
+/* Buttons */
+.btn {
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:none;
+  background: linear-gradient(90deg,var(--primary),var(--primary-600));
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:6px;
+}
+.btn.secondary { background: linear-gradient(90deg,#444,#222); }
+
+.input-row.password-toggle svg {
+  position: absolute;
+  right: 12px;        /* distance from right edge */
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--muted);
+  width: 22px;
+  height: 22px;
+  pointer-events: all;
+}
+.input-row.password-toggle input {
+  padding-right: 44px; /* enough space for the eye icon */
+}
+.input-row.password-toggle {
+  position: relative;
+}
+
+/* Links */
+.link { color:var(--primary); cursor:pointer; font-weight:600; text-decoration: none; }
+
+/* Overlay / right side with image */
+.overlay {
+  width: var(--panel-width);
+  position: relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background-image: url('a_school_logo_in_red_and_white.jpeg');
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size: contain;
+  transition: transform .62s cubic-bezier(.2,.9,.2,1);
+}
+.overlay::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background: rgba(214, 40, 40, 0.14); /* red subtle tint */
+}
+
+/* Transform helpers */
+.left-hidden { transform: translateX(-120%); opacity:0; pointer-events:none; }
+.right-hidden { transform: translateX(120%); opacity:0; pointer-events:none; }
+.overlay-shift { transform: translateX(-100%); }
+
+/* Password strength meter */
+.pw-meter { height:8px; border-radius:6px; background:#eee; overflow:hidden; margin-top:8px; }
+.pw-meter > b { display:block; height:100%; width:0%; transition:width .3s ease; background:linear-gradient(90deg,#f44336,#ff9800); }
+
+/* Toast */
+.row { display:flex; gap:12px; }
+.toast { position:fixed; left:50%; transform:translateX(-50%); bottom:28px; background:#111; color:#fff; padding:10px 16px; border-radius:10px; box-shadow: 0 6px 20px rgba(0,0,0,0.25); display:none; z-index:1000; }
+.loader { display:inline-block; width:16px; height:16px; border-radius:50%; border:3px solid rgba(255,255,255,0.25); border-top-color:#fff; animation:spin .8s linear infinite; vertical-align:middle; margin-right:8px; }
+@keyframes spin { to{transform: rotate(360deg);} }
+
+/* Utilities */
+.helper { color:#b33; font-size:13px; margin-top:6px; display:none; }
+.reset-link { font-size:13px; color:var(--muted); cursor:pointer; margin-top:8px; }
+.footer-note { font-size:13px; color:var(--muted); text-align:center; margin-top:8px; }
+
+.visually-hidden { position:absolute !important; height:1px; width:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap; }
+
+/* Responsive */
+@media (max-width:860px) {
+  .wrapper { flex-direction:column; height:auto; padding:20px; }
+  .panel, .overlay { width:100%; }
+  .overlay { height:160px; background-size: 120px; }
+  .panel { padding:18px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrapper" id="wrapper">
+
+  <!-- LEFT: Login -->
+  <div class="panel" id="loginPanel" role="region" aria-labelledby="loginHeading">
+    <h2 id="loginHeading">Welcome Back</h2>
+
+    <div class="input-row">
+      <label for="loginMatric" class="visually-hidden">Matric number</label>
+      <input id="loginMatric" type="text" placeholder="Matric (e.g. ORIGIN-25-1234)" aria-label="Matric number">
+    </div>
+
+<div class="input-row" style="position:relative;">
+  <label for="loginPassword" class="visually-hidden">Password</label>
+  <input id="loginPassword" type="password" placeholder="Password" aria-label="Password">
+  <svg id="toggleLoginPw" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="22" height="22" 
+       style="position:absolute; right:12px; top:50%; transform:translateY(-50%); cursor:pointer; color:var(--muted);">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+  </svg>
+</div>
+
+    <button class="btn" id="btnLogin" aria-live="polite">Login</button>
+
+    <div class="row" style="justify-content:space-between; align-items:center; margin-top:10px;">
+      <div class="small">New to Origin? <a class="link" id="goToSignup" role="button">Create an account</a></div>
+      <div class="small reset-link" id="forgotPassword" role="button" aria-pressed="false">Forgot password?</div>
+    </div>
+
+    <div class="footer-note">A matric number would be generated from your phone number.</div>
+  </div>
+
+  <!-- RIGHT: Overlay -->
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+  <!-- Signup Panel (positioned absolutely to slide over) -->
+  <div class="panel right-hidden" id="signupPanel" style="position:absolute; right:0; top:0; height:100%; width:50%; padding:44px;" role="region" aria-labelledby="signupHeading">
+    <h2 id="signupHeading">Create Your Account</h2>
+
+    <div class="input-row">
+      <label for="fullName" class="visually-hidden">Full name</label>
+      <input id="fullName" type="text" placeholder="Full Name" aria-label="Full Name">
+    </div>
+
+    <div class="input-row">
+      <label for="email" class="visually-hidden">Email</label>
+      <input id="email" type="email" placeholder="Email" aria-label="Email">
+      <div class="small">your password would be sent to the configured email.</div>
+    </div>
+
+    <div class="input-row">
+      <label for="phone" class="visually-hidden">Phone</label>
+      <input id="phone" type="tel" placeholder="Phone (11 digits) — used to create Matric" aria-label="Phone (11 digits)">
+      <div class="small">Example: 08012345678</div>
+      <div class="helper" id="phoneHelper" aria-hidden="true">Phone must be 11 digits</div>
+    </div>
+
+    <!-- Add this inside your signup panel inputs -->
+<div class="input-row">
+  <label for="roleSelect" class="visually-hidden">Role</label>
+  <select id="roleSelect" style="width:100%; padding:12px 14px; border-radius:12px; border:1px solid #e6e6e6; background:#fff; font-size:14px;">
+    <option value="">Select Role</option>
+    <option value="student">Student</option>
+    <option value="teacher">Teacher</option>
+  </select>
+  <div class="small">Choose if you are a student or teacher</div>
+</div>
+
+<!-- Password field with eye toggle -->
+<div class="input-row" style="position:relative;">
+  <label for="signupPassword" class="visually-hidden">Password</label>
+  <input id="signupPassword" type="password" placeholder="Or leave blank to auto-generate" aria-label="Password">
+  <svg id="toggleSignupPw" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="22" height="22" 
+       style="position:absolute; right:12px; top:25%; transform:translateY(-50%); cursor:pointer; color:var(--muted);">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+  </svg>
+  <div class="pw-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100"><b id="pwBar" style="width:0%"></b></div>
+  <div class="small" id="pwStrengthText">Password strength: —</div>
+</div>
+
+    <div class="row" style="margin-top:8px;">
+      <button class="btn secondary" id="btnGenerate" style="flex:1;">Generate Password</button>
+      <button class="btn" id="btnSignup" style="flex:1; margin-left:8px;">Sign Up</button>
+    </div>
+
+    <div class="row" style="margin-top:12px; justify-content:space-between; align-items:center;">
+      <div class="small">Already registered? <span class="link" id="goToLogin" role="button">Login</span></div>
+      <div class="small" id="matricPreview">Matric: <strong id="matricText">—</strong></div>
+      <!-- Scroll down button for signup -->
+<div id="signupScrollBtn" title="Scroll down">&#8595;</div>
+
+    </div>
+
+    <div class="footer-note">By signing up you agree to the school's policies.</div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span></div>
+
+<!-- Firebase SDK (modular v9+) -->
+<script type="module">
+/* -----------------------------------------
+  UPGRADED: Firebase + EmailJS + Matric Logic
+  IMPORTANT: Replace the TODO placeholders with your keys.
+----------------------------------------- */
+
+/* ---------- Firebase (modular) ---------- */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+  sendEmailVerification,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  serverTimestamp,
+  query,
+  collection,
+  where,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+
+/* TODO: Replace with your Firebase project's config */
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyCyYy9uItyIRfhkR1Ih6wIZis5dDPaCwII",
+  authDomain: "fiber-utilization.firebaseapp.com",
+  projectId: "fiber-utilization",
+  storageBucket: "fiber-utilization.firebasestorage.app",
+  messagingSenderId: "264912668894",
+  appId: "1:264912668894:web:1fa304bfb3a0a1d5649a4f",
+  measurementId: "G-LQ7HRF6H82"
+};
+
+const app = initializeApp(firebaseConfig);
+
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+
+/* ---------- EmailJS (optional) ----------
+  EmailJS is only used if you set the following values.
+  If you don't want email delivery of password, leave them as the defaults below.
+-----------------------------------------*/
+const EMAILJS_PUBLIC_KEY = "qZMmoaOGI9EMSb8wK"; // pub key or leave default
+const EMAILJS_SERVICE = "service_ed8yilj";
+const EMAILJS_TEMPLATE = "template_admin";
+
+/* ---------- DOM references ---------- */
+const loginPanel = document.getElementById("loginPanel");
+const signupPanel = document.getElementById("signupPanel");
+const overlay = document.getElementById("overlay");
+
+const goToSignup = document.getElementById("goToSignup");
+const goToLogin = document.getElementById("goToLogin");
+const btnGenerate = document.getElementById("btnGenerate");
+const btnSignup = document.getElementById("btnSignup");
+const btnLogin = document.getElementById("btnLogin");
+const forgotPassword = document.getElementById("forgotPassword");
+
+const phoneInput = document.getElementById("phone");
+const matricText = document.getElementById("matricText");
+const loginMatric = document.getElementById("loginMatric");
+const toast = document.getElementById("toast");
+const toastMsg = document.getElementById("toastMsg");
+
+const pwBar = document.getElementById("pwBar");
+const pwStrengthText = document.getElementById("pwStrengthText");
+const signupPassword = document.getElementById("signupPassword");
+const fullNameInput = document.getElementById("fullName");
+const emailInput = document.getElementById("email");
+
+/* ---------- Navigation & animations ---------- */
+function showSignup() {
+  loginPanel.classList.add("left-hidden");
+  signupPanel.classList.remove("right-hidden");
+  overlay.classList.add("overlay-shift");
+}
+function showLogin() {
+  loginPanel.classList.remove("left-hidden");
+  signupPanel.classList.add("right-hidden");
+  overlay.classList.remove("overlay-shift");
+}
+goToSignup.addEventListener("click", showSignup);
+goToLogin.addEventListener("click", showLogin);
+
+/* ---------- Toast ---------- */
+let toastTimer = null;
+function showToast(msg, ms = 3800) {
+  if (toastTimer) clearTimeout(toastTimer);
+  toastMsg.textContent = msg;
+  toast.style.display = "block";
+  toastTimer = setTimeout(() => { toast.style.display = "none"; toastTimer = null; }, ms);
+}
+
+/* ---------- Matric generation from phone ----------
+   Format: ORIGIN-YY-XXXX where YY = last two digits of current year, XXXX = last 4 digits of phone
+-----------------------------------------------*/
+function computeMatricFromPhone(phone) {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.length !== 11) return null;
+  const yearSuffix = new Date().getFullYear().toString().slice(-2);
+  const tail = digits.slice(-4);
+  return `ORIGIN-${yearSuffix}-${tail}`;
+}
+
+/* When user types phone and 11 digits reached, generate matric and lock phone */
+phoneInput.addEventListener("input", () => {
+  const raw = phoneInput.value.replace(/\D/g,'');
+  if (raw.length > 11) {
+    // trim to last 11 digits
+    phoneInput.value = raw.slice(-11);
+  }
+  const val = phoneInput.value.replace(/\D/g,'');
+  if (val.length === 11) {
+    const matric = computeMatricFromPhone(val);
+    if (matric) {
+      matricText.textContent = matric;
+      loginMatric.value = matric; // convenience autofill
+      phoneInput.disabled = true; // lock to prevent accidental changes
+      showToast("Matric generated: " + matric, 2500);
+      document.getElementById("phoneHelper").style.display = "none";
+    }
+  } else {
+    matricText.textContent = "—";
+    document.getElementById("phoneHelper").style.display = val.length > 0 ? "block" : "none";
+  }
+});
+
+/* Allow unlocking phone for edits if dev double-clicks matric display (explicit action) */
+matricText.addEventListener("dblclick", () => {
+  phoneInput.disabled = false;
+  showToast("Phone unlocked for editing (double-clicked).");
+});
+
+/* ---------- Password generator & strength ---------- */
+function generatePassword(len = 12) {
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()-_=+";
+  let p = "";
+  for (let i=0;i<len;i++) p += chars.charAt(Math.floor(Math.random()*chars.length));
+  return p;
+}
+
+function evaluateStrength(pw) {
+  if (!pw) return {score:0, label:"—"};
+  let score = 0;
+  if (pw.length >= 8) score++;
+  if (/[A-Z]/.test(pw)) score++;
+  if (/[a-z]/.test(pw)) score++;
+  if (/[0-9]/.test(pw)) score++;
+  if (/[^A-Za-z0-9]/.test(pw)) score++;
+  const pct = Math.min(100, Math.round((score / 5) * 100));
+  let label = "Very weak";
+  if (score >= 4) label = "Strong";
+  else if (score >= 3) label = "Medium";
+  else if (score >= 2) label = "Weak";
+  return {score: pct, label};
+}
+
+signupPassword.addEventListener("input", () => {
+  const pw = signupPassword.value;
+  const {score, label} = evaluateStrength(pw);
+  pwBar.style.width = score + "%";
+  pwBar.parentElement.setAttribute('aria-valuenow', String(score));
+  pwStrengthText.textContent = `Password strength: ${label}`;
+});
+
+/* quick generate */
+btnGenerate.addEventListener("click", () => {
+  const p = generatePassword(12);
+  signupPassword.value = p;
+  const {score,label} = evaluateStrength(p);
+  pwBar.style.width = score + "%";
+  pwStrengthText.textContent = `Password strength: ${label}`;
+  showToast("Password generated — you can edit it if you want.");
+});
+
+/* ---------- Helper: safe dynamic emailjs send ----------
+   EmailJS is only used when the constants are replaced with real values.
+   We dynamic-import the emailjs module to avoid breakage when CDN isn't available.
+-----------------------------------------*/
+async function trySendPasswordByEmailJS(data) {
+  if (!EMAILJS_PUBLIC_KEY || EMAILJS_PUBLIC_KEY.startsWith("TODO") ||
+      !EMAILJS_SERVICE || EMAILJS_SERVICE.startsWith("TODO") ||
+      !EMAILJS_TEMPLATE || EMAILJS_TEMPLATE.startsWith("TODO")) {
+    console.log("EmailJS not configured - skipping sending password email.");
+    return false;
+  }
+  try {
+    const mod = await import("https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.es.min.js");
+    mod.init(EMAILJS_PUBLIC_KEY);
+    await mod.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, data);
+    return true;
+  } catch (e) {
+    console.warn("EmailJS send failed:", e);
+    return false;
+  }
+}
+
+/* ---------- Signup flow (improved) ---------- */
+btnSignup.addEventListener("click", async () => {
+  const name = fullNameInput.value.trim();
+  const email = emailInput.value.trim();
+  const phone = phoneInput.value.trim().replace(/\D/g,'');
+  const rawPw = signupPassword.value.trim();
+
+  // basic validation
+  if (!name) return showToast("Enter full name");
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showToast("Enter valid email");
+  if (!phone || phone.length !== 11) return showToast("Phone must be 11 digits (used to create matric)");
+  const matric = computeMatricFromPhone(phone);
+  if (!matric) return showToast("Could not generate matric from phone");
+
+  // password: if empty, generate a strong password
+  const password = rawPw.length >= 6 ? rawPw : generatePassword(12);
+
+  // UI: disable button + loader
+  btnSignup.disabled = true;
+  const oldText = btnSignup.innerHTML;
+  btnSignup.innerHTML = '<span class="loader"></span> Creating account...';
+
+  try {
+    // 1) create user in Firebase Auth
+    const userCred = await createUserWithEmailAndPassword(auth, email, password);
+    const user = userCred.user;
+
+    // 2) set display name
+    try { await updateProfile(user, { displayName: name }); } catch(e){ console.warn("updateProfile failed", e); }
+
+    // 3) store user doc in Firestore
+    const userDoc = {
+      name,
+      email,
+      phone,
+      matric,
+      createdAt: serverTimestamp(),
+      emailVerified: user.emailVerified || false
+    };
+    await setDoc(doc(db, "users", user.uid), userDoc);
+
+    // 4) send Firebase email verification
+    try {
+      await sendEmailVerification(user);
+      showToast("Verification email sent. Check your inbox.");
+    } catch (err) {
+      console.warn("Verification email failed:", err);
+      showToast("Failed to send verification email (check console).");
+    }
+
+    // 5) Optional: send generated password via EmailJS (if configured)
+    try {
+      const sent = await trySendPasswordByEmailJS({
+        to_name: name,
+        to_email: email,
+        matric: matric,
+        password: password,
+        school_name: "Origin International School"
+      });
+      if (sent) console.log("Password emailed via EmailJS");
+      else console.log("EmailJS skipped or failed.");
+    } catch (e) {
+      console.warn("EmailJS error:", e);
+    }
+
+    // success: notify & autofill login (user may still change password)
+    showToast("Account created. Matric: " + matric, 4500);
+    loginMatric.value = matric;
+    // CAREFUL: we prefill password in login field only for convenience in dev; consider removing in prod
+    document.getElementById("loginPassword").value = password;
+    phoneInput.disabled = true;
+    matricText.textContent = matric;
+
+    // switch to login view for convenience
+    setTimeout(showLogin, 900);
+
+  } catch (err) {
+    console.error("Signup error:", err);
+    // Firebase error codes are like auth/email-already-in-use
+    const code = err?.code || err?.message || "Signup failed";
+    const friendly = String(code).replace('auth/','').replace(/-/g,' ');
+    showToast("Signup failed: " + friendly);
+  } finally {
+    btnSignup.disabled = false;
+    btnSignup.innerHTML = oldText;
+  }
+});
+
+/* ---------- Login flow (matric -> email mapping) ---------- */
+/*
+  This implementation attempts a client-side Firestore lookup:
+  - Query Firestore for a document where `matric` == provided matric
+  - If found, retrieves email and calls signInWithEmailAndPassword
+
+  NOTE: In production you SHOULD NOT rely on client-side mapping without secure rules.
+  Use a server endpoint / callable function for mapping matric->email.
+*/
+btnLogin.addEventListener("click", async () => {
+  const matric = loginMatric.value.trim();
+  const password = document.getElementById("loginPassword").value.trim();
+  if (!matric || !password) return showToast("Enter matric and password");
+
+  btnLogin.disabled = true;
+  const oldText = btnLogin.innerHTML;
+  btnLogin.innerHTML = '<span class="loader"></span> Signing in...';
+
+  try {
+    // query Firestore users collection for matric -> email mapping
+    const usersRef = collection(db, "users");
+    const q = query(usersRef, where("matric", "==", matric));
+    const qSnap = await getDocs(q);
+
+    if (qSnap.empty) {
+      showToast("Matric not found. Did you sign up?");
+      return;
+    }
+
+    // assume first matching document
+    const userDoc = qSnap.docs[0].data();
+    const userEmail = userDoc.email;
+    if (!userEmail) {
+      showToast("No email linked to this matric (contact admin).");
+      return;
+    }
+
+    // sign in with retrieved email
+    await signInWithEmailAndPassword(auth, userEmail, password);
+    showToast("Login successful!");
+    window.location.href = "profile.html";
+  } catch (err) {
+    console.error("Login error:", err);
+    const msg = err?.code ? err.code.replace('auth/','').replace(/-/g,' ') : (err.message || "Login failed");
+    showToast("Login failed: " + msg);
+  } finally {
+    btnLogin.disabled = false;
+    btnLogin.innerHTML = oldText;
+  }
+});
+
+/* ---------- Forgot password (improved) ----------
+   - If matric present: attempt to look up email from Firestore and send reset to that email
+   - Else: ask for email and send reset
+-----------------------------------------------*/
+forgotPassword.addEventListener("click", async () => {
+  try {
+    btnLogin.disabled = true; // disallow immediate login while processing
+    const matric = loginMatric.value.trim();
+
+    let targetEmail = null;
+    if (matric) {
+      // try to map matric -> email
+      try {
+        const usersRef = collection(db, "users");
+        const q = query(usersRef, where("matric", "==", matric));
+        const qSnap = await getDocs(q);
+        if (!qSnap.empty) {
+          targetEmail = qSnap.docs[0].data().email;
+        } else {
+          // not found
+          const proceed = confirm("Matric not found in records. Do you want to enter an email address instead?");
+          if (!proceed) return;
+        }
+      } catch (e) {
+        console.warn("Matric lookup failed:", e);
+        const proceed = confirm("Could not look up matric (offline/security rules). Enter email instead?");
+        if (!proceed) return;
+      }
+    }
+
+    if (!targetEmail) {
+      // fallback: prompt for email
+      const typed = prompt("Enter your email address to receive a password reset link:");
+      if (!typed) return;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typed)) return alert("Please enter a valid email address.");
+      targetEmail = typed.trim();
+    }
+
+    // Send reset link
+    await sendPasswordResetEmail(auth, targetEmail);
+    alert("Password reset email sent to: " + targetEmail + ". Check inbox/spam.");
+  } catch (e) {
+    console.error("Reset error:", e);
+    const friendly = e?.code ? e.code.replace('auth/','').replace(/-/g,' ') : (e.message || e);
+    alert("Failed to send reset email: " + friendly);
+  } finally {
+    btnLogin.disabled = false;
+  }
+});
+
+/* ---------- Developer notes ----------
+ - Replace Firebase config values above with your project's values.
+ - Enable Email/Password sign-in in Firebase Console > Authentication.
+ - Configure Firestore rules: DO NOT allow public read of all users; use server endpoints or callable functions for matric -> email mapping in production.
+ - If you want email delivery of generated passwords, fill the EmailJS constants above and provide a template that accepts `to_name`, `to_email`, `matric`, `password`, `school_name`.
+ - Consider implementing phone verification with Firebase Phone Auth for production.
+-------------------------------------- */
+
+
+// PASSWORD TOGGLE
+function setupPasswordToggle(inputId, toggleId) {
+  const pwInput = document.getElementById(inputId);
+  const toggle = document.getElementById(toggleId);
+  toggle.addEventListener("click", () => {
+    if (pwInput.type === "password") pwInput.type = "text";
+    else pwInput.type = "password";
+  });
+}
+
+setupPasswordToggle("signupPassword", "toggleSignupPw");
+setupPasswordToggle("loginPassword", "toggleLoginPw");
+
+// SIGNUP FLOW: include role
+btnSignup.addEventListener("click", async () => {
+  const name = fullNameInput.value.trim();
+  const email = emailInput.value.trim();
+  const phone = phoneInput.value.trim().replace(/\D/g,'');
+  const rawPw = signupPassword.value.trim();
+  const role = document.getElementById("roleSelect").value;
+
+  if (!role) return showToast("Select account role (Student or Teacher)");
+  
+  // ... rest of signup code unchanged ...
+
+  const userDoc = {
+    name,
+    email,
+    phone,
+    matric,
+    role, // <-- NEW: store role
+    createdAt: serverTimestamp(),
+    emailVerified: user.emailVerified || false
+  };
+  await setDoc(doc(db, "users", user.uid), userDoc);
+
+  // ... rest of signup code unchanged ...
+});
+
+  // --- Existing code above remains unchanged ---
+
+  // SIGNUP PANEL SCROLL BUTTON
+  const signupScrollBtn = document.getElementById("signupScrollBtn");
+
+  // Scroll down 200px on click
+  signupScrollBtn.addEventListener("click", () => {
+    signupPanel.scrollBy({ top: 200, behavior: 'smooth' });
+  });
+
+  // Hide button when scrolled to bottom
+  signupPanel.addEventListener("scroll", () => {
+    const scrollBottom = signupPanel.scrollHeight - signupPanel.scrollTop - signupPanel.clientHeight;
+    signupScrollBtn.style.display = scrollBottom > 20 ? "flex" : "none";
+  });
+
+  // Initialize visibility
+  signupScrollBtn.style.display = signupPanel.scrollHeight > signupPanel.clientHeight ? "flex" : "none";
+
+  // --- All other code (Firebase signup/login, password toggle, etc.) remains unchanged ---
+
+</script>
+
+</body>
+</html>
+
+
+
